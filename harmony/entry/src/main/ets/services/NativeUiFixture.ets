@@ -1,9 +1,11 @@
 export class NativeUiFixture {
   static readonly screens: string[] = [
+    'remote',
     'launch', 'conversation', 'process', 'disclosure', 'sidebar', 'browser', 'preview', 'settings', 'lineage',
     'subagent', 'plugins', 'automation', 'more'
   ];
   static readonly states: string[] = [
+    'remote-login', 'remote-verify', 'remote-hosts', 'remote-sessions', 'remote-offline', 'remote-chat',
     'iteration-notice', 'completed', 'live-change', 'attachments', 'streaming', 'stream-long', 'stream-tail', 'stream-burst-quiet', 'stream-reconnect', 'connection-retrying', 'subagent-unavailable', 'empty', 'long-history',
     'showcase-plan', 'showcase-process', 'showcase-lineage', 'showcase-dark',
     'showcase-dark-process', 'showcase-subagent', 'showcase-approval',

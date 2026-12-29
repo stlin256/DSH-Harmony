@@ -20,6 +20,7 @@ export struct NativeLaunchSurface {
   onAddressChange: (value: string) => void = (): void => {};
   onAccessKeyChange: (value: string) => void = (): void => {};
   onModeChange: (value: string) => void = (): void => {};
+  onRemote: () => void = (): void => {};
   onConnect: () => void = (): void => {};
   onConfirmIterationNotice: () => void = (): void => {};
   onOpenGuide: () => void = (): void => {};
@@ -529,6 +530,7 @@ export struct NativeLaunchSurface {
         .transition(NativeMotion.rowTransition())
       }
       this.primaryButton('连接工作空间', this.busy, this.onConnect, 'launch-login-connect')
+      Button('DSH Remote · 邮箱登录').id('launch-remote').enabled(!this.busy).onClick(this.onRemote)
     }
     .id('launch-login-card')
     .width('100%').padding(18).borderRadius(NativeDesign.radiusSurface)

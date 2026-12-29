@@ -2,10 +2,11 @@
   [string]$DevEcoHome = '',
   [string]$Device = '',
   [string]$HapPath = '',
-  [ValidateSet('launch', 'conversation', 'process', 'disclosure', 'sidebar', 'browser', 'preview', 'settings',
+  [ValidateSet('remote', 'launch', 'conversation', 'process', 'disclosure', 'sidebar', 'browser', 'preview', 'settings',
     'lineage', 'subagent', 'plugins', 'automation', 'more')]
   [string]$Screen = 'conversation',
   [ValidateSet(
+    'remote-login', 'remote-verify', 'remote-hosts', 'remote-sessions', 'remote-offline', 'remote-chat',
     'iteration-notice',
     'completed',
     'showcase-plan',

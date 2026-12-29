@@ -1,3 +1,4 @@
+import { RemotePanel } from '../remote/RemotePanel';
 import { common, ConfigurationConstant } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
 import { util } from '@kit.ArkTS';
@@ -74,6 +75,10 @@ struct Index {
   @StorageLink('requestedSession') @Watch('openNotification') private requestedSession: string = '';
   @State private nativeRequestedSession: string = '';
 
+  @State private remoteVisible: boolean = false;
+  private remoteFixture: string = '';
+  private remotePanel?: RemotePanel;
+
   aboutToAppear(): void {
     this.applyKeyboardAvoidMode();
     this.launchStartedAt = Date.now();
@@ -94,6 +99,10 @@ struct Index {
     this.store = await preferences.getPreferences(this.context, { name: 'dsh-pocket' });
     if (AppStorage.get<boolean>('storeShowcase') === true) {
       this.showcase = true;
+      if (AppStorage.get<string>('storeShowcaseScreen') === 'remote') {
+        this.remoteFixture = AppStorage.get<string>('storeShowcaseState') || 'remote-login';
+        this.remoteVisible = true;
+      }
       this.uiMode = 'native';
       this.applyKeyboardAvoidMode();
       AppStorage.setOrCreate<boolean>('nativeUserReduceMotion',
@@ -799,6 +808,10 @@ struct Index {
   }
 
   onBackPress(): boolean {
+    if (this.remoteVisible) {
+      this.remotePanel?.back();
+      return true;
+    }
     if (this.launchPhase === NativeLaunchPhase.booting ||
       this.launchPhase === NativeLaunchPhase.iterationNotice ||
       this.launchPhase === NativeLaunchPhase.restoring ||
@@ -972,6 +985,7 @@ struct Index {
               this.mode = value;
               if (value === 'passkey') this.accessKey = '';
             },
+            onRemote: (): void => { this.accessKey = ''; this.remoteVisible = true; },
             onConnect: (): void => { this.attemptConnect(); },
             onOpenGuide: (): void => { this.openGuide(); },
             onConfirmIterationNotice: (): void => {
@@ -1002,7 +1016,13 @@ struct Index {
   build() {
     WithTheme({ colorMode: this.nativeDark ? ThemeColorMode.DARK : ThemeColorMode.LIGHT }) {
     Navigation() {
-      this.pageContent()
+      if (this.remoteVisible) {
+        RemotePanel({ dark: this.nativeDark, fixture: this.remoteFixture,
+          register: (panel: RemotePanel): void => { this.remotePanel = panel; },
+          exit: (): void => { this.remotePanel = undefined; this.remoteVisible = false; } })
+      } else {
+        this.pageContent()
+      }
     }
     .mode(NavigationMode.Stack)
     .hideTitleBar(true)

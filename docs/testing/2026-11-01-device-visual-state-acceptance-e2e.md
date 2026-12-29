@@ -274,7 +274,27 @@ Mock Release SHA-256 `C66722FD1F6D8535EE67FBB777D81BBAC54E39B2B9EF85A8CB0535D2F3
 | NAV-POLISH-04 | Session tools and workspace picker | Rename with IME, safe controls, Back and picker passed both themes. Create and switch passed dark across two list viewports |
 | NAV-POLISH-05 | Plugin install review | Passed dark and light. Fixed header, 48 mock build requests, scroll, fully visible retry and return to list |
 
+## Optional Remote backend
+
+[API 26 phone emulator screenshots](remote-api26/) from the unsigned Mock HAP
+`EF518ED214662E753A2A7C5272E9A359A5F9C9E270767AA6861DC213A92E454A`
+(1320 × 2232 portrait). The launch page opened the Remote form. In a separate
+remote-login fixture, taps advanced through verification, Host selection,
+history, earlier messages, allow once, cancel, Back, create, reject, simulated
+disconnect, automatic recovery and logout. Light and dark screenshots show
+the header below the system bar and the composer above the gesture area.
+These use synthetic content and do not establish physical-device or live
+Server/Host results.
+
+| ID | Interaction | Evidence |
+| --- | --- | --- |
+| REMOTE-01 | Gateway/Passkey regression, Remote email, challenge, register, restore, refresh, choose Host, Back and logout | Pending |
+| REMOTE-02 | List, create with cwd, open history, load earlier pages, receive deltas, send, cancel, allow once or reject | Pending |
+| REMOTE-03 | Drop, automatic and manual reconnect, no write replay, changed pin, expired credentials, account/Host isolation | Pending |
+
 ## Remaining device checks
+
+- REMOTE-01 through 03 require light/dark, reduced motion, keyboard, API 23 opaque fallback, large text and landscape. No physical hdc target. Mock actions cannot establish secure storage or live Server/Host interoperability.
 
 - NAV-POLISH-01 through 05 still need landscape, large text, API 23 opaque fallback and live Host evidence. Queue editing and model selection share the changed shell and need dedicated runs. The legacy new-session form is unreachable from the current picker.
 

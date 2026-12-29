@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "features": [
     {
+      "id": "remote.account",
+      "screens": ["remote"],
+      "states": ["remote-login", "remote-verify", "remote-hosts", "remote-sessions", "remote-offline", "remote-chat"],
+      "drivers": ["device-ui-mock-suite.ps1", "device-ui-remote-e2e.ps1"],
+      "e2eIds": ["REMOTE-01", "REMOTE-02", "REMOTE-03"],
+      "requiresInteraction": true
+    },
+    {
       "id": "launch.iteration-notice",
       "screens": [
         "launch"

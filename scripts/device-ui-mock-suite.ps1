@@ -31,6 +31,12 @@ if (-not $OutputDir) {
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 
 $scenarios = @(
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-login'; Theme = 'light' },
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-verify'; Theme = 'dark' },
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-hosts'; Theme = 'dark' },
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-sessions'; Theme = 'dark' },
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-offline'; Theme = 'dark' },
+  [pscustomobject]@{ Screen = 'remote'; State = 'remote-chat'; Theme = 'dark' },
   [pscustomobject]@{ Screen = 'launch'; State = 'iteration-notice'; Theme = 'dark' },
   [pscustomobject]@{ Screen = 'launch'; State = 'iteration-notice'; Theme = 'light' },
   [pscustomobject]@{ Screen = 'launch'; State = 'iteration-notice'; Theme = 'dark'; ReduceMotion = $true },
@@ -249,6 +255,12 @@ function Text-Hex {
 function Get-ExpectedMarker {
   param([string]$Screen, [string]$State)
   switch ("$Screen/$State") {
+    'remote/remote-login' { return '登录并登记设备' }
+    'remote/remote-verify' { return '验证' }
+    'remote/remote-hosts' { return '刷新主机' }
+    'remote/remote-sessions' { return '新建会话' }
+    'remote/remote-offline' { return '重新连接' }
+    'remote/remote-chat' { return '仅允许一次' }
     'launch/iteration-notice' { return '项目正在快速迭代' }
     'conversation/completed' { return '发布检查完成' }
     'conversation/showcase-plan' { return '状态设置已收敛' }
